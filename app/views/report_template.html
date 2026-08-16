@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte de Ventas Walmart</title>
+<style>
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    margin: 0;
+    padding: 2rem;
+    background: #f5f6fa;
+    color: #1f2430;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 0.25rem;
+  }
+  .subtitle {
+    color: #5a6270;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+  }
+  .stats {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .stat-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    flex: 1 1 180px;
+  }
+  .stat-card .label {
+    font-size: 0.8rem;
+    color: #5a6270;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .stat-card .value {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 2rem;
+  }
+  .card h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+  }
+  img.chart {
+    width: 100%;
+    height: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th, td {
+    text-align: right;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #e6e8ec;
+  }
+  th:first-child, td:first-child {
+    text-align: left;
+  }
+  thead th {
+    color: #5a6270;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+  tbody tr:hover {
+    background: #f9fafb;
+  }
+  footer {
+    text-align: center;
+    color: #9aa0ac;
+    font-size: 0.8rem;
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Reporte de Ventas Walmart</h1>
+  <p class="subtitle">Ventas semanales por tienda &middot; {{ week_start }} a {{ week_end }}</p>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="label">Tiendas analizadas</div>
+      <div class="value">{{ store_count }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Semanas en el histórico</div>
+      <div class="value">{{ total_weeks }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Ventas totales (USD)</div>
+      <div class="value">{{ grand_total_sales }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Tendencia de ventas semanales por tienda</h2>
+    <img class="chart" src="data:image/png;base64,{{ chart_base64 }}" alt="Tendencia de ventas semanales por tienda">
+  </div>
+
+  <div class="card">
+    <h2>Resumen de ventas totales por tienda</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tienda</th>
+          <th>Total de ventas (USD)</th>
+          <th>Promedio semanal (USD)</th>
+          <th>Semanas reportadas</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in summary_rows %}
+        <tr>
+          <td>{{ row.store }}</td>
+          <td>{{ row.total_sales }}</td>
+          <td>{{ row.average_weekly_sales }}</td>
+          <td>{{ row.weeks_reported }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <footer>Reporte generado automáticamente a partir de DATOS/Walmart.csv</footer>
+</div>
+</body>
+</html>
